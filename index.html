@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Support Ticket Responder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">🎯 AI Support Ticket Responder</div>
+      <p class="tagline">Classify merchant issues instantly and generate professional draft replies</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- API Key Input -->
+    <section class="card" id="apiKeySection">
+      <label class="section-label">🔑 Groq API Key — <a href="https://console.groq.com" target="_blank" style="color:#1a7a6e;">Get free key at console.groq.com</a></label>
+      <div class="key-row">
+        <input type="password" id="apiKeyInput" placeholder="gsk_xxxxxxxxxxxxxxxxxxxxxxxx" />
+        <button onclick="saveKey()">Save Key</button>
+      </div>
+      <p class="hint">Your key is stored only in this browser session — never sent anywhere except Groq.</p>
+    </section>
+
+    <!-- Ticket Input -->
+    <section class="card">
+      <label class="section-label">📩 Paste Merchant's Support Message</label>
+      <textarea id="ticketInput" rows="6"
+        placeholder="e.g. Hi, I integrated your Swym wishlist widget on my Shopify store but it's not showing up on product pages. I checked the script tag is there but nothing appears. Console shows no errors either. Please help.">
+      </textarea>
+      <div class="btn-row">
+        <button class="primary-btn" onclick="analyseTicket()">⚡ Analyse & Draft Response</button>
+        <button class="clear-btn" onclick="clearAll()">✕ Clear</button>
+      </div>
+    </section>
+
+    <!-- Loader -->
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <p>Analysing ticket and drafting response...</p>
+    </div>
+
+    <!-- Output Section -->
+    <div id="outputSection" class="hidden">
+
+      <!-- Category Badge -->
+      <section class="card">
+        <label class="section-label">🏷️ Issue Category</label>
+        <div id="categoryBadge" class="category-badge"></div>
+        <p id="categoryExplain" class="category-explain"></p>
+      </section>
+
+      <!-- Draft Response -->
+      <section class="card">
+        <div class="draft-header">
+          <label class="section-label">✍️ AI Draft Response</label>
+          <span class="edit-hint">✏️ Edit before sending</span>
+        </div>
+        <textarea id="draftOutput" rows="10"></textarea>
+        <div class="btn-row">
+          <button class="primary-btn" onclick="copyDraft()">📋 Copy Response</button>
+          <button class="regenerate-btn" onclick="analyseTicket()">🔄 Regenerate</button>
+        </div>
+        <div id="copyConfirm" class="copy-confirm hidden">✅ Copied to clipboard!</div>
+      </section>
+
+      <!-- Workflow Badge -->
+      <div class="workflow-note">
+        🤖 AI drafted → 👤 You reviewed → ✅ Ready to send &nbsp;|&nbsp; <em>Human-in-the-loop workflow</em>
+      </div>
+
+    </div>
+
+    <!-- Error Banner -->
+    <div id="errorBanner" class="error-banner hidden"></div>
+
+  </main>
+
+  <footer>
+    <p>AI Support Ticket Responder &nbsp;|&nbsp; Built by Aishwarya K &nbsp;|&nbsp; Powered by Groq + LLaMA 3</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

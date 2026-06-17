@@ -1,0 +1,263 @@
+/* ── Reset & Base ── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f0f4f8;
+  color: #1a1a1a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+header {
+  background: linear-gradient(135deg, #1a7a6e, #0f4f47);
+  color: white;
+  padding: 32px 40px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.header-inner { max-width: 860px; margin: 0 auto; }
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.tagline {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* ── Main ── */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Card ── */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #555;
+}
+
+/* ── API Key ── */
+.key-row {
+  display: flex;
+  gap: 10px;
+}
+
+.key-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  font-family: monospace;
+  transition: border 0.2s;
+}
+
+.key-row input:focus { border-color: #1a7a6e; }
+
+.key-row button {
+  padding: 10px 20px;
+  background: #1a7a6e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.key-row button:hover { background: #145f55; }
+
+.hint {
+  font-size: 0.82rem;
+  color: #888;
+}
+
+/* ── Textarea ── */
+textarea {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  resize: vertical;
+  outline: none;
+  line-height: 1.6;
+  color: #1a1a1a;
+  transition: border 0.2s;
+}
+
+textarea:focus { border-color: #1a7a6e; }
+
+/* ── Buttons ── */
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button { cursor: pointer; transition: all 0.2s; border: none; border-radius: 8px; }
+
+.primary-btn {
+  padding: 11px 24px;
+  background: #1a7a6e;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.primary-btn:hover { background: #145f55; transform: translateY(-1px); }
+
+.clear-btn {
+  padding: 11px 20px;
+  background: #f3f4f6;
+  color: #555;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.clear-btn:hover { background: #e5e7eb; }
+
+.regenerate-btn {
+  padding: 11px 20px;
+  background: #fff3cd;
+  color: #856404;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 2px solid #ffc107;
+}
+
+.regenerate-btn:hover { background: #ffe69c; }
+
+/* ── Loader ── */
+.loader {
+  text-align: center;
+  padding: 50px 20px;
+  color: #555;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.loader.hidden { display: none; }
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #1a7a6e;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Category Badge ── */
+.category-badge {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.badge-api     { background: #fee2e2; color: #991b1b; }
+.badge-js      { background: #fef3c7; color: #92400e; }
+.badge-billing { background: #dbeafe; color: #1e40af; }
+.badge-onboard { background: #d1fae5; color: #065f46; }
+.badge-general { background: #ede9fe; color: #5b21b6; }
+
+.category-explain {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* ── Draft Header ── */
+.draft-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.edit-hint {
+  font-size: 0.82rem;
+  color: #1a7a6e;
+  font-weight: 500;
+}
+
+/* ── Copy Confirm ── */
+.copy-confirm {
+  font-size: 0.9rem;
+  color: #065f46;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.copy-confirm.hidden { display: none; }
+
+/* ── Workflow Note ── */
+.workflow-note {
+  text-align: center;
+  font-size: 0.88rem;
+  color: #888;
+  padding: 10px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+/* ── Error Banner ── */
+.error-banner {
+  background: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid #ef4444;
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.error-banner.hidden { display: none; }
+
+/* ── Hidden ── */
+.hidden { display: none; }
+
+/* ── Footer ── */
+footer {
+  background: #1a1a1a;
+  color: #aaa;
+  text-align: center;
+  padding: 18px;
+  font-size: 0.85rem;
+  margin-top: auto;
+}
