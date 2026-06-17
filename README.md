@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🎯 AI Support Ticket Responder
 
 A human-in-the-loop support workflow tool that classifies incoming merchant support tickets by issue category and auto-drafts professional replies using OpenAI GPT — the agent drafts, the human reviews, one-click copy to send.
@@ -177,3 +178,6 @@ This tool demonstrates exactly that workflow. The human never loses control — 
 ## 📄 License
 
 MIT License — free to use and modify.
+=======
+# ai-ticket-responder
+>>>>>>> 0955cf6b57ac49ef5ff7bd5c5a2b32f49dc41d34
